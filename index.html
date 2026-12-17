@@ -84,11 +84,6 @@
             <span id="currentUserRole" class="px-1.5 py-0.5 rounded bg-white text-[10px] font-semibold text-slate-600 border border-slate-200"></span>
           </div>
           <button onclick="exportBackup()" title="JSON Yedek İndir" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-medium hover:bg-slate-50">Yedek İndir</button>
-          <select id="temaSecici" onchange="temaUygula(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-medium bg-white text-slate-800">
-            <option value="system">Tema: Sistem</option>
-            <option value="light">Tema: Açık</option>
-            <option value="dark">Tema: Koyu</option>
-          </select>
           <button onclick="logout()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100">Çıkış</button>
         </div>
       </div>
@@ -175,7 +170,6 @@
     GOLD_Q: { label: 'Çeyrek Altın (≈1,635 gr)', short: 'Çeyrek', base: 'GOLD_GR', mult: 1.635 },
     GOLD_H: { label: 'Yarım Altın (≈3,27 gr)', short: 'Yarım', base: 'GOLD_GR', mult: 3.27 },
     GOLD_F: { label: 'Tam Altın (≈6,54 gr)', short: 'Tam', base: 'GOLD_GR', mult: 6.54 },
-    GOLD_22: { label: '22 Ayar Bilezik (gr)', short: 'gr 22K', base: 'GOLD_GR', mult: 0.916 },
     SILVER_GR: { label: 'Gümüş (gr)', short: 'gr Gümüş', base: 'SILVER_GR', mult: 1 }
   };
 
@@ -1450,7 +1444,6 @@
                     <td class="py-2.5 pr-3 text-right font-bold whitespace-nowrap">${fmtTL(item.totalAmount)}</td>
                     <td class="py-2.5 pr-3 whitespace-nowrap text-slate-500">${esc(item.createdBy || '—')}</td>
                     <td class="py-2.5 text-right whitespace-nowrap">
-                    <button ${dis} onclick="kayitDuzenle('${item.id}')" class="px-2 py-1 rounded-lg text-blue-600 hover:bg-blue-50 font-semibold text-[11px] mr-1">Düzenle</button>
                       <button ${dis} onclick="deleteCardItem('${item.id}')" class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 font-semibold">Sil</button>
                     </td>
                   </tr>`;
@@ -3819,40 +3812,8 @@
     enterApp();
   } else {
     renderAuthScreen();
-  }    window.kayitDuzenle = function(kayitId) {
-      if (!state || !Array.isArray(state.cardItems)) return;
-      const kayit = state.cardItems.find(function(x) { return String(x.id) === String(kayitId); });
-      if (!kayit) return;
-
-      const yeniBaslik = prompt('Açıklama:', kayit.title || '');
-      if (yeniBaslik === null) return;
-
-      const yeniDonem = prompt('Başlangıç Dönemi (YYYY-AA, örn: 2027-01):', kayit.startMonth || '');
-      if (yeniDonem === null) return;
-
-      const mevcutTaksit = kayit.installmentsCount || 1;
-      const yeniTaksit = prompt('Taksit Sayısı (1 = Tek çekim/ekstre):', mevcutTaksit);
-      if (yeniTaksit === null) return;
-
-      const yeniToplam = prompt('Toplam Tutar (TL):', kayit.totalAmount ?? '');
-      if (yeniToplam === null) return;
-
-      if (yeniBaslik.trim()) kayit.title = yeniBaslik.trim();
-      if (/^\d{4}-\d{2}$/.test(yeniDonem.trim())) kayit.startMonth = yeniDonem.trim();
-
-      const taksitSayisi = parseInt(yeniTaksit, 10);
-      if (!Number.isNaN(taksitSayisi) && taksitSayisi >= 1) kayit.installmentsCount = taksitSayisi;
-
-      const temizTutar = Number(String(yeniToplam).replace(',', '.').replace(/[^\d.-]/g, ''));
-      if (!Number.isNaN(temizTutar) && temizTutar >= 0) kayit.totalAmount = temizTutar;
-
-      if (typeof saveState === 'function') saveState();
-      if (typeof render === 'function') render();
-      else if (typeof renderAll === 'function') renderAll();
-    };
+  }
 })();
-
-
 </script>
 </body>
 </html>
