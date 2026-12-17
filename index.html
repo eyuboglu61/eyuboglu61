@@ -84,6 +84,11 @@
             <span id="currentUserRole" class="px-1.5 py-0.5 rounded bg-white text-[10px] font-semibold text-slate-600 border border-slate-200"></span>
           </div>
           <button onclick="exportBackup()" title="JSON Yedek İndir" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-medium hover:bg-slate-50">Yedek İndir</button>
+          <select id="temaSecici" onchange="temaUygula(this.value)" class="px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs font-medium bg-white text-slate-800">
+            <option value="system">Tema: Sistem</option>
+            <option value="light">Tema: Açık</option>
+            <option value="dark">Tema: Koyu</option>
+          </select>
           <button onclick="logout()" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold hover:bg-rose-100">Çıkış</button>
         </div>
       </div>
