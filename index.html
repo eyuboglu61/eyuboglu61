@@ -3814,39 +3814,39 @@
     enterApp();
   } else {
     renderAuthScreen();
-  }
+  }    window.kayitDuzenle = function(kayitId) {
+      if (!state || !Array.isArray(state.cardItems)) return;
+      const kayit = state.cardItems.find(function(x) { return String(x.id) === String(kayitId); });
+      if (!kayit) return;
+
+      const yeniBaslik = prompt('Açıklama:', kayit.title || '');
+      if (yeniBaslik === null) return;
+
+      const yeniDonem = prompt('Başlangıç Dönemi (YYYY-AA, örn: 2027-01):', kayit.startMonth || '');
+      if (yeniDonem === null) return;
+
+      const mevcutTaksit = kayit.installmentsCount || 1;
+      const yeniTaksit = prompt('Taksit Sayısı (1 = Tek çekim/ekstre):', mevcutTaksit);
+      if (yeniTaksit === null) return;
+
+      const yeniToplam = prompt('Toplam Tutar (TL):', kayit.totalAmount ?? '');
+      if (yeniToplam === null) return;
+
+      if (yeniBaslik.trim()) kayit.title = yeniBaslik.trim();
+      if (/^\d{4}-\d{2}$/.test(yeniDonem.trim())) kayit.startMonth = yeniDonem.trim();
+
+      const taksitSayisi = parseInt(yeniTaksit, 10);
+      if (!Number.isNaN(taksitSayisi) && taksitSayisi >= 1) kayit.installmentsCount = taksitSayisi;
+
+      const temizTutar = Number(String(yeniToplam).replace(',', '.').replace(/[^\d.-]/g, ''));
+      if (!Number.isNaN(temizTutar) && temizTutar >= 0) kayit.totalAmount = temizTutar;
+
+      if (typeof saveState === 'function') saveState();
+      if (typeof render === 'function') render();
+      else if (typeof renderAll === 'function') renderAll();
+    };
 })();
-  window.kayitDuzenle = function(kayitId) {
-  if (typeof state === 'undefined' || !Array.isArray(state.cardItems)) return;
-  const kayit = state.cardItems.find(function(x) { return String(x.id) === String(kayitId); });
-  if (!kayit) return;
 
-  const yeniBaslik = prompt('Açıklama:', kayit.title || '');
-  if (yeniBaslik === null) return;
-
-  const yeniDonem = prompt('Başlangıç Dönemi (YYYY-AA, örn: 2027-01):', kayit.startMonth || '');
-  if (yeniDonem === null) return;
-
-  const mevcutTaksit = kayit.installmentsCount || 1;
-  const yeniTaksit = prompt('Taksit Sayısı (1 = Tek çekim/ekstre):', mevcutTaksit);
-  if (yeniTaksit === null) return;
-
-  const yeniToplam = prompt('Toplam Tutar (TL):', kayit.totalAmount ?? '');
-  if (yeniToplam === null) return;
-
-  if (yeniBaslik.trim()) kayit.title = yeniBaslik.trim();
-  if (/^\d{4}-\d{2}$/.test(yeniDonem.trim())) kayit.startMonth = yeniDonem.trim();
-
-  const taksitSayisi = parseInt(yeniTaksit, 10);
-  if (!Number.isNaN(taksitSayisi) && taksitSayisi >= 1) kayit.installmentsCount = taksitSayisi;
-
-  const temizTutar = Number(String(yeniToplam).replace(',', '.').replace(/[^\d.-]/g, ''));
-  if (!Number.isNaN(temizTutar) && temizTutar >= 0) kayit.totalAmount = temizTutar;
-
-  if (typeof saveState === 'function') saveState();
-  if (typeof render === 'function') render();
-  else if (typeof renderAll === 'function') renderAll();
-};
 
 </script>
 </body>
